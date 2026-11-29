@@ -1,4 +1,5 @@
 
+
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
@@ -146,8 +147,6 @@ function TikTokIcon() {
 function Releases() {
   return (
     <section className="releases" id="releases">
-      <h2 className="section-title">Discography</h2>
-
       <div className="release-list">
         {releases.map((release) => (
           <a
