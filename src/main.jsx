@@ -1,5 +1,4 @@
 
-
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
@@ -88,7 +87,7 @@ function SpotifyIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="spotify-icon"
+      className="social-icon"
       aria-hidden="true"
     >
       <path
@@ -153,7 +152,7 @@ function Releases() {
         {releases.map((release) => (
           <a
             className="release-link"
-            href={release.url || artist.spotify}
+            href={release.url}
             target="_blank"
             rel="noopener noreferrer"
             key={release.title}
@@ -175,16 +174,12 @@ function ArtistPage() {
       <Snowfall />
 
       <main className="main-content" id="top">
-
         <section className="hero">
-          <h1>
-            toxi<span>.</span>
-          </h1>
+          <h1>toxi<span>.</span></h1>
 
           <div className="social-buttons">
-
             <a
-              className="spotify-button"
+              className="social-button"
               href={artist.spotify}
               target="_blank"
               rel="noopener noreferrer"
@@ -194,7 +189,7 @@ function ArtistPage() {
             </a>
 
             <a
-              className="spotify-button"
+              className="social-button"
               href={artist.instagram}
               target="_blank"
               rel="noopener noreferrer"
@@ -204,7 +199,7 @@ function ArtistPage() {
             </a>
 
             <a
-              className="spotify-button"
+              className="social-button"
               href={artist.tiktok}
               target="_blank"
               rel="noopener noreferrer"
@@ -212,7 +207,6 @@ function ArtistPage() {
               <TikTokIcon />
               <span>TikTok</span>
             </a>
-
           </div>
         </section>
 
@@ -228,7 +222,6 @@ function ArtistPage() {
             {artist.email}
           </a>
         </footer>
-
       </main>
     </div>
   );
