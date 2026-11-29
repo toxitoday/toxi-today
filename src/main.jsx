@@ -1,4 +1,5 @@
 
+
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
@@ -8,6 +9,10 @@ const artist = {
   email: 'alterating@proton.me',
   spotify:
     'https://open.spotify.com/artist/3WQMmEo6fDylX4cQOTsQVb?si=GWteyLylR4WAjB7Axqrn3Q&utm_source=copy-link',
+  instagram:
+    'https://www.instagram.com/toxigenics?dmpr=MTM1aWV4NmplcjJsdA%3D%3D&utm_source=qr',
+  tiktok:
+    'https://www.tiktok.com/@toxigenics?_r=1&_t=ZN-9BoPjtO03uQ',
 };
 
 const releases = [
@@ -94,6 +99,51 @@ function SpotifyIcon() {
   );
 }
 
+function InstagramIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="social-icon"
+      aria-hidden="true"
+    >
+      <rect
+        x="3"
+        y="3"
+        width="18"
+        height="18"
+        rx="5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+      <circle cx="18" cy="6" r="1.2" fill="currentColor" />
+    </svg>
+  );
+}
+
+function TikTokIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="social-icon"
+      aria-hidden="true"
+    >
+      <path
+        fill="currentColor"
+        d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.4v13.67a2.89 2.89 0 0 1-2.89 2.75 2.89 2.89 0 0 1 0-5.78c.3 0 .59.05.87.14v-3.46a6.4 6.4 0 1 0 5.42 6.33V8.7a8.16 8.16 0 0 0 4.77 1.53V6.84a4.84 4.84 0 0 1-1-.15z"
+      />
+    </svg>
+  );
+}
+
 function Releases() {
   return (
     <section className="releases" id="releases">
@@ -125,54 +175,60 @@ function ArtistPage() {
       <Snowfall />
 
       <main className="main-content" id="top">
-        <header className="header">
-          <a href="#top" className="header-logo">
-            toxi<span>.</span>
-          </a>
-        </header>
 
         <section className="hero">
           <h1>
             toxi<span>.</span>
           </h1>
 
-          <div className="hero-divider" />
+          <div className="social-buttons">
 
-          <a
-            className="spotify-button"
-            href={artist.spotify}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <SpotifyIcon />
-            <span>Spotify</span>
-          </a>
+            <a
+              className="spotify-button"
+              href={artist.spotify}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <SpotifyIcon />
+              <span>Spotify</span>
+            </a>
+
+            <a
+              className="spotify-button"
+              href={artist.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <InstagramIcon />
+              <span>Instagram</span>
+            </a>
+
+            <a
+              className="spotify-button"
+              href={artist.tiktok}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <TikTokIcon />
+              <span>TikTok</span>
+            </a>
+
+          </div>
         </section>
 
         <Releases />
-
-        <section className="contact" id="contact">
-          <h2 className="section-title">Contact</h2>
-
-          <a
-            href={`mailto:${artist.email}`}
-            className="email-link"
-          >
-            {artist.email}
-          </a>
-        </section>
 
         <footer className="footer">
           <span>toxi © 2026</span>
 
           <a
-            href={artist.spotify}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={`mailto:${artist.email}`}
+            className="footer-contact"
           >
-            Spotify
+            {artist.email}
           </a>
         </footer>
+
       </main>
     </div>
   );
