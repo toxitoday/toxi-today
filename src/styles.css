@@ -1,6 +1,4 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Germania+One&display=swap');
-
 :root {
   color-scheme: dark;
 
@@ -11,11 +9,14 @@
   --soft: rgba(255, 255, 255, 0.045);
 
   --gothic: 'Germania One', serif;
-  --medieval: 'Cinzel', serif;
+  --body-font: Calibri, Arial, sans-serif;
 }
+
+@import url('https://fonts.googleapis.com/css2?family=Germania+One&display=swap');
 
 * {
   box-sizing: border-box;
+  font-family: var(--body-font);
 }
 
 html,
@@ -24,7 +25,7 @@ body,
   margin: 0;
   min-width: 320px;
   min-height: 100%;
-  background-color: #000000 !important;
+  background: #000000 !important;
   color: #ffffff;
 }
 
@@ -34,7 +35,7 @@ html {
 
 body {
   min-height: 100vh;
-  font-family: var(--medieval);
+  font-family: var(--body-font);
 }
 
 a {
@@ -128,6 +129,7 @@ a {
 }
 
 .hero h1 span {
+  font-family: var(--gothic);
   color: #ffffff;
 }
 
@@ -157,7 +159,7 @@ a {
   border-radius: 999px;
   background: #ffffff;
   color: #000000;
-  font-family: var(--medieval);
+  font-family: var(--body-font);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -169,6 +171,11 @@ a {
     transform 0.25s ease;
 }
 
+.social-button span {
+  font-family: var(--body-font);
+  line-height: 1;
+}
+
 .social-button:hover {
   background: #000000;
   color: #ffffff;
@@ -176,23 +183,18 @@ a {
 }
 
 .social-icon {
+  display: block;
   flex: 0 0 18px;
   width: 18px;
   height: 18px;
+  align-self: center;
+  vertical-align: middle;
 }
 
 /* Sections */
 
 .releases {
   padding: 55px 0;
-}
-
-.section-title {
-  margin: 0 0 32px;
-  font-family: var(--gothic);
-  font-size: 42px;
-  font-weight: 400;
-  color: #ffffff;
 }
 
 /* Release links */
@@ -232,7 +234,7 @@ a {
 }
 
 .release-title {
-  font-family: var(--medieval);
+  font-family: var(--body-font);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -240,7 +242,7 @@ a {
 }
 
 .release-subtitle {
-  font-family: var(--medieval);
+  font-family: var(--body-font);
   font-size: 9px;
   letter-spacing: 2px;
   color: inherit;
@@ -257,13 +259,14 @@ a {
   gap: 12px;
   padding: 25px 0;
   color: #ffffff;
-  font-family: var(--medieval);
+  font-family: var(--body-font);
   font-size: 9px;
   letter-spacing: 1.5px;
 }
 
 .footer-contact {
   color: #ffffff;
+  font-family: var(--body-font);
   font-size: 9px;
   transition: opacity 0.2s ease;
 }
@@ -303,14 +306,14 @@ a {
     letter-spacing: 0.5px;
   }
 
+  .social-button span {
+    font-size: inherit;
+  }
+
   .social-icon {
     flex: 0 0 15px;
     width: 15px;
     height: 15px;
-  }
-
-  .section-title {
-    font-size: 36px;
   }
 
   .releases {
